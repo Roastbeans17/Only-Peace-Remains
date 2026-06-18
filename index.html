@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+/>
+
+<title>Only Peace Remains</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+}
+
+body{
+  background:
+    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),
+    url("https://images.stockcake.com/public/1/6/e/16efab7f-9c2c-4b59-87b2-c900d608db7a_large/peaceful-ocean-sunset-stockcake.jpg");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+#container{
+  width:100%;
+  padding:12vw;
+  text-align:center;
+  z-index:2;
+}
+
+#line{
+  color:white;
+  font-size:clamp(1.7rem,7vw,2.8rem);
+  line-height:1.5;
+  text-shadow:0 3px 20px rgba(0,0,0,.7);
+  opacity:0;
+  transition:opacity .8s ease;
+}
+
+#line.show{
+  opacity:1;
+}
+
+#hint{
+  position:absolute;
+  bottom:max(35px,env(safe-area-inset-bottom));
+  width:100%;
+  text-align:center;
+  color:white;
+  opacity:.65;
+  font-size:1rem;
+  letter-spacing:2px;
+  z-index:2;
+}
+
+.leaf{
+  position:absolute;
+  width:55px;
+  pointer-events:none;
+  opacity:.85;
+  animation:float linear infinite;
+}
+
+@keyframes float{
+  from{
+    transform:
+      translateX(-15vw)
+      translateY(-10vh)
+      rotate(0deg);
+  }
+
+  to{
+    transform:
+      translateX(120vw)
+      translateY(110vh)
+      rotate(720deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+  <div id="line"></div>
+</div>
+
+<div id="hint">Tap Anywhere</div>
+
+<script>
+
+const lines = [
+
+"He walks alone toward a shattered image clear in his imagination.",
+
+"Lying in an unexpected silence, feigning worthlessness.",
+
+"Lurking in the quiet, the place only peace remains.",
+
+"Burdened with buried baggage barred from sight.",
+
+"Bearing marks of hardship, common keepsakes of this life.",
+
+"His actions are calm, kind, and caring.",
+
+"Come from knowing life's too short.",
+
+"And words mean the world, working wonders and horrors he hobbles.",
+
+"Holding tightly to the truth tremendous.",
+
+"He has found the place where only peace remains.",
+
+"And highly he is praised for the words of his mouth, multiplied, his actions amplified.",
+
+"By hopeful hearers who have hollowed themselves out to carry God's presence.",
+
+"I say, they have found the place only peace remains.",
+
+"Not a light at the end or a place to go.",
+
+"But with each step that's taken.",
+
+"Bear with me, don't hear me mistaken.",
+
+"This man has found the peace in the silence, the calm in the mindless.",
+
+"Giving all to God so God can give all to His likeness.",
+
+"Designed as vessels for the holy presence.",
+
+"Were made whole by the holy essence, in every moment wholly present.",
+
+"Bound by the destructive pretense that we must move forward or we'll regress.",
+
+"Pulling us further from the place.",
+
+"That oh so holy place where only peace remains.",
+
+"Only peace remains.",
+
+"Only peace remains.",
+
+"Not driving towards a moment at the end.",
+
+"But a constant arriving at the place peace begins.",
+
+"Not in a chasing of the future or the burdens of past.",
+
+"But in taking in every moment, especially the ones that don't last.",
+
+"Time is his teacher, always taking.",
+
+"The moments away.",
+
+"He gripped them so tightly he lost both his hands.",
+
+"Now the moments hit him new every day, handless and hoping he lets go.",
+
+"Not racing to the future, so only peace remains.",
+
+"Not held back by the past, truly only peace remains.",
+
+"His message is given not with loud words for attention.",
+
+"But in a way that there's no sound at all, just a silent conviction.",
+
+"In fact, a connection to the truth of God's presence.",
+
+"As he walks toward an image that had been given again and again and again.",
+
+"In the moment.",
+
+"An image of the place that's not hopeless since only peace remains.",
+
+"Only peace remains.",
+
+"Only peace remains."
+
+];
+
+let index = -1;
+
+const line = document.getElementById("line");
+const hint = document.getElementById("hint");
+
+function nextLine(){
+
+  index++;
+
+  if(index >= lines.length){
+    line.textContent = "Only Peace Remains";
+    line.classList.add("show");
+    hint.textContent = "♡";
+    return;
+  }
+
+  line.classList.remove("show");
+
+  setTimeout(() => {
+    line.textContent = lines[index];
+    line.classList.add("show");
+
+    if(index === lines.length - 1){
+      hint.textContent = "♡";
+    }
+  },250);
+}
+
+document.body.addEventListener("click", nextLine);
+document.body.addEventListener("touchstart", nextLine);
+
+for(let i=0;i<18;i++){
+
+  const leaf = document.createElement("img");
+
+  leaf.src =
+  "https://img.forestessentialsindia.com/blog/wp-content/uploads/2020/02/Peepul-Leaf.png";
+
+  leaf.className = "leaf";
+
+  leaf.style.left = Math.random()*100 + "vw";
+  leaf.style.top = Math.random()*100 + "vh";
+  leaf.style.width = (35 + Math.random()*35) + "px";
+  leaf.style.animationDuration = (15 + Math.random()*15) + "s";
+  leaf.style.animationDelay = (-Math.random()*30) + "s";
+
+  document.body.appendChild(leaf);
+}
+
+</script>
+
+</body>
+</html>
